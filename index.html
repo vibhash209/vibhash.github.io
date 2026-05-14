@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vibhash Shrivastava — Analytics & Strategic Insights Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0f1b2d;--navy-light:#1a2d47;--navy-mid:#243b55;
+  --accent:#c8a961;--accent-light:#e0c97d;--teal:#3ecdc6;
+  --text:#e8e6e1;--text-muted:#9ca3af;--text-dark:#1a1a1a;
+  --bg-card:rgba(255,255,255,0.03);--border:rgba(200,169,97,0.15);
+  --serif:'DM Serif Display',Georgia,serif;
+  --sans:'Outfit',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--navy);color:var(--text);line-height:1.6;overflow-x:hidden}
+
+/* ─── NAV ─── */
+nav{position:fixed;top:0;width:100%;z-index:100;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(20px);background:rgba(15,27,45,0.85);border-bottom:1px solid var(--border);transition:all .3s}
+nav .logo{font-family:var(--serif);font-size:1.3rem;color:var(--accent);letter-spacing:.5px}
+nav .logo span{color:var(--text);font-weight:300;font-family:var(--sans);font-size:.85rem;margin-left:.75rem;opacity:.7}
+nav ul{display:flex;gap:2rem;list-style:none}
+nav a{color:var(--text-muted);text-decoration:none;font-size:.85rem;font-weight:500;letter-spacing:.5px;text-transform:uppercase;transition:color .3s}
+nav a:hover{color:var(--accent)}
+@media(max-width:768px){nav ul{display:none}}
+
+/* ─── HERO ─── */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 4rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 40%,rgba(62,205,198,.08) 0%,transparent 50%),radial-gradient(circle at 70% 60%,rgba(200,169,97,.06) 0%,transparent 50%);animation:drift 20s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(-2%,1%)}}
+.hero-content{position:relative;z-index:1;max-width:800px}
+.hero h1{font-family:var(--serif);font-size:clamp(2.5rem,6vw,4.2rem);color:var(--text);line-height:1.15;margin-bottom:1rem}
+.hero h1 .highlight{color:var(--accent);display:block}
+.hero .tagline{font-size:1.15rem;color:var(--text-muted);font-weight:300;margin-bottom:2rem;line-height:1.7}
+.hero .stats{display:flex;gap:3rem;justify-content:center;margin-top:2.5rem;flex-wrap:wrap}
+.hero .stat{text-align:center}
+.hero .stat-num{font-family:var(--serif);font-size:2.2rem;color:var(--accent)}
+.hero .stat-label{font-size:.75rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-muted);margin-top:.25rem}
+.hero .cta-row{margin-top:2.5rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn{padding:.75rem 2rem;border-radius:2px;font-family:var(--sans);font-size:.85rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase;text-decoration:none;transition:all .3s;cursor:pointer;border:none}
+.btn-primary{background:var(--accent);color:var(--navy)}
+.btn-primary:hover{background:var(--accent-light);transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn-outline:hover{background:rgba(200,169,97,.1)}
+
+/* ─── SECTIONS ─── */
+section{padding:5rem 2rem}
+.container{max-width:1100px;margin:0 auto}
+.section-label{font-size:.75rem;text-transform:uppercase;letter-spacing:3px;color:var(--accent);margin-bottom:.75rem;font-weight:600}
+.section-title{font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:1rem}
+.section-sub{color:var(--text-muted);font-weight:300;max-width:700px;margin-bottom:3rem}
+
+/* ─── ABOUT ─── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+@media(max-width:768px){.about-grid{grid-template-columns:1fr}}
+.about-text p{margin-bottom:1rem;color:var(--text-muted);font-weight:300;line-height:1.8}
+.about-text p strong{color:var(--text);font-weight:500}
+.expertise-cards{display:grid;gap:.75rem}
+.exp-card{padding:1rem 1.25rem;background:var(--bg-card);border:1px solid var(--border);border-radius:4px;transition:all .3s}
+.exp-card:hover{border-color:var(--accent);background:rgba(200,169,97,.05)}
+.exp-card h4{font-size:.85rem;color:var(--accent);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.35rem}
+.exp-card p{font-size:.82rem;color:var(--text-muted);font-weight:300;line-height:1.5}
+
+/* ─── PROJECTS ─── */
+.projects-grid{display:grid;gap:1.5rem}
+.project-card{background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:2rem;transition:all .4s;position:relative;overflow:hidden}
+.project-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--accent);opacity:0;transition:opacity .3s}
+.project-card:hover{border-color:rgba(200,169,97,.4);transform:translateX(4px)}
+.project-card:hover::before{opacity:1}
+.project-num{font-family:var(--serif);font-size:2rem;color:rgba(200,169,97,.15);position:absolute;top:1rem;right:1.5rem}
+.project-card h3{font-family:var(--serif);font-size:1.2rem;color:var(--text);margin-bottom:.5rem;padding-right:2.5rem}
+.project-card .context{font-size:.82rem;color:var(--teal);font-weight:500;margin-bottom:.75rem;text-transform:uppercase;letter-spacing:.5px}
+.project-card .desc{font-size:.9rem;color:var(--text-muted);font-weight:300;line-height:1.7;margin-bottom:1rem}
+.project-card .impacts{display:flex;flex-wrap:wrap;gap:.5rem}
+.impact-tag{font-size:.75rem;padding:.3rem .7rem;background:rgba(200,169,97,.08);border:1px solid rgba(200,169,97,.2);border-radius:2px;color:var(--accent-light);font-weight:500}
+
+/* ─── EXPERIENCE ─── */
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--border)}
+.timeline-item{position:relative;padding-bottom:2.5rem;padding-left:2rem}
+.timeline-item::before{content:'';position:absolute;left:-2.35rem;top:.35rem;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--navy)}
+.timeline-item h3{font-family:var(--serif);font-size:1.15rem;color:var(--text)}
+.timeline-item .company{color:var(--accent);font-weight:500;font-size:.9rem}
+.timeline-item .period{font-size:.8rem;color:var(--text-muted);margin-bottom:.5rem}
+.timeline-item .role-desc{font-size:.88rem;color:var(--text-muted);font-weight:300;line-height:1.7}
+
+/* ─── SKILLS ─── */
+.skills-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem}
+.skill-group h4{font-size:.8rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent);margin-bottom:.75rem;font-weight:600}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.skill-tag{font-size:.78rem;padding:.3rem .6rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:2px;color:var(--text-muted);font-weight:400}
+
+/* ─── CONTACT ─── */
+.contact-section{text-align:center;padding:6rem 2rem;border-top:1px solid var(--border)}
+.contact-links{display:flex;justify-content:center;gap:2rem;margin-top:2rem;flex-wrap:wrap}
+.contact-links a{color:var(--accent);text-decoration:none;font-weight:500;font-size:.95rem;transition:color .3s}
+.contact-links a:hover{color:var(--accent-light)}
+
+/* ─── FOOTER ─── */
+footer{text-align:center;padding:2rem;border-top:1px solid var(--border);font-size:.75rem;color:var(--text-muted)}
+
+/* ─── ANIMATIONS ─── */
+.fade-in{opacity:0;transform:translateY(20px);transition:all .6s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">VS<span>Analytics Portfolio</span></div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Vibhash Shrivastava<span class="highlight">Analytics & Strategic Insights</span></h1>
+    <p class="tagline">Senior Market Intelligence Analyst at Arm Ltd — delivering measurable business impact across pricing, forecasting, commercial analytics, and marketing science.</p>
+    <div class="stats">
+      <div class="stat"><div class="stat-num">16</div><div class="stat-label">Analytics Projects</div></div>
+      <div class="stat"><div class="stat-num">55+</div><div class="stat-label">Methods & Models</div></div>
+      <div class="stat"><div class="stat-num">$300M+</div><div class="stat-label">Business Impact</div></div>
+      <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Years Experience</div></div>
+    </div>
+    <div class="cta-row">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="mailto:vibhash207@gmail.com" class="btn btn-outline">Get In Touch</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="section-label">About</div>
+    <div class="section-title">Turning Data Into Commercial Decisions</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p><strong>I build analytics systems that directly change how businesses price, forecast, and allocate resources.</strong> My work sits at the intersection of statistical rigour and commercial impact — every model I build is designed to answer a specific business question and drive a measurable outcome.</p>
+        <p>At <strong>Arm Ltd</strong>, I own the semiconductor market intelligence function supporting FP&A Commercials — building pricing models, TAM forecasts, and competitive analytics that inform royalty revenue targets for a $150B+ company. Previously at <strong>Meta (via Accenture)</strong> in Dublin, I delivered marketing measurement solutions (MMM, attribution, causal inference) across Retail, Telecom, FMCG, and Finance clients.</p>
+        <p>My approach combines <strong>frequentist methods for speed</strong> with <strong>Bayesian methods for uncertainty quantification</strong>, and always validates correlation-based findings with causal inference. I implement models from scratch to understand their internals, then deploy production-grade systems that non-technical stakeholders can act on.</p>
+      </div>
+      <div class="expertise-cards">
+        <div class="exp-card"><h4>Pricing & Commercial Analytics</h4><p>Elasticity modelling, revenue optimisation, causal pricing impact, demand forecasting, margin improvement</p></div>
+        <div class="exp-card"><h4>Forecasting & Revenue Modelling</h4><p>Time-series, macro-driven forecasting, scenario analysis, bias detection, FP&A planning support</p></div>
+        <div class="exp-card"><h4>Market & Strategic Analytics</h4><p>TAM forecasting, growth driver analysis, competitive intelligence, simulation under uncertainty</p></div>
+        <div class="exp-card"><h4>Marketing Science</h4><p>MMM, multi-touch attribution, CLV, segmentation, A/B testing, uplift modelling, ROI optimisation</p></div>
+        <div class="exp-card"><h4>Causal Inference & Experimentation</h4><p>PSM, DID, IV/2SLS, Synthetic Control, CATE, sequential testing, Bayesian A/B</p></div>
+        <div class="exp-card"><h4>Data & Tools</h4><p>Python, R, SQL, Power BI, Databricks, Azure, PySpark, dbt, PyMC, TensorFlow</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" style="background:rgba(0,0,0,.15)">
+  <div class="container">
+    <div class="section-label">Project Portfolio</div>
+    <div class="section-title">16 Projects Driving $300M+ in Business Impact</div>
+    <div class="section-sub">Each project addresses a specific commercial problem with rigorous methodology and measurable outcomes. Click any project for detailed STAR-format documentation.</div>
+    <div class="projects-grid">
+
+      <div class="project-card fade-in"><span class="project-num">01</span>
+        <h3>Semiconductor Market Intelligence & Revenue Analytics Platform</h3>
+        <div class="context">Arm Ltd — FP&A Commercials — 17-Model Framework</div>
+        <div class="desc">Built a unified analytics platform replacing Excel-based market sizing for IP licensing decisions. Discovered that standard pricing analysis underestimated customer price sensitivity by 60% due to endogeneity bias — a systematic error that was distorting $120M+ in royalty revenue forecast assumptions. Corrected this using instrumental variable estimation, improving FP&A forecast precision by 15-20% for C-suite quarterly planning.</div>
+        <div class="impacts"><span class="impact-tag">$120M+ forecast correction</span><span class="impact-tag">15-20% precision improvement</span><span class="impact-tag">89% design win accuracy</span><span class="impact-tag">17 statistical models</span></div>
+      </div>
+
+      <div class="project-card fade-in"><span class="project-num">02</span>
+        <h3>Semiconductor TAM Forecast ($620B+ Market)</h3>
+        <div class="context">Arm Ltd — Strategic Planning — 9 Econometric Models</div>
+        <div class="desc">Owned Arm's internal semiconductor total addressable market forecast with quarterly granularity across 5 verticals (mobile, IoT, automotive, data centre, consumer). Calibrated to Gartner consensus with &lt;3% deviation while providing segment-level detail that external reports don't publish. Became the primary planning input for Arm's quarterly budget cycle.</div>
+        <div class="impacts"><span class="impact-tag">$620B+ TAM forecast</span><span class="impact-tag">&lt;3% Gartner deviation</span><span class="impact-tag">5-vertical decomposition</span><span class="impact-tag">4Q25 budget input</span></div>
+      </div>
+
+      <div class="project-card fade-in"><span class="project-num">03</span>
+        <h3>Semiconductor Cycle Detection & Royalty Forecasting</h3>
+        <div class="context">Arm Ltd — Revenue Operations — R Analytics</div>
+        <div class="desc">Built a cycle detection system that classifies semiconductor market regimes and provides early warning of turning points. Called 4 out of 5 major turns correctly, giving the commercial team 1-2 quarters advance warning. Uncovered a hidden 6-8% annual ASP erosion trend masked by volume growth — changing how the pricing team approached long-term royalty negotiations.</div>
+        <div class="impacts"><span class="impact-tag">82.4% turning point accuracy</span><span class="impact-tag">~$50M planning precision</span><span class="impact-tag">6-8% ASP erosion uncovered</span><span class="impact-tag">1-2 quarter early warning</span></div>
+      </div>
+
+      <div class="project-card fade-in"><span class="project-num">04</span>
+        <h3>Bayesian Marketing Mix Model — Budget Optimisation</h3>
+        <div class="context">Marketing Science — PyMC/MCMC — 6+ Channels</div>
+        <div class="desc">Decomposed marketing spend across 6+ channels to identify which were generating returns and which were over-saturated. Found 18-22% efficiency gain achievable through budget reallocation — shifting $2-3M from channels operating past their saturation point to under-invested ones with steep return curves. Delivered uncertainty-quantified ROI estimates enabling risk-aware budget decisions.</div>
+        <div class="impacts"><span class="impact-tag">$2-3M budget reallocation</span><span class="impact-tag">18-22% efficiency gain</span><span class="impact-tag">15% incremental ROAS</span><span class="impact-tag">Full posterior CIs</span></div>
+      </div>
+
+      <div class="project-card fade-in"><span class="project-num">05</span>
+        <h3>Multi-Touch Attribution System</h3>
+        <div class="context">Meta / Neustar — Shapley Values & Markov Chains</div>
+        <div class="desc">Replaced last-click attribution that was systematically undervaluing upper-funnel channels. Built three complementary attribution models calibrated against holdout incrementality experiments — bridging the gap between attribution (correlation) and true causal impact. Redistributed 30-40% of conversion credit, revealing that upper-funnel channels had 25% higher contribution than last-click suggested.</div>
+        <div class="impacts"><span class="impact-tag">$10M+ budget reallocation</span><span class="impact-tag">35% ROAS accuracy improvement</span><span class="impact-tag">30-40% credit re-attributed</span><span class="impact-tag">Incrementality calibrated</span></div>
+      </div>
+
+      <div class="project-card fade-in"><span class="project-num">06</span>
+        <h3>Customer LTV Prediction & RL Bidding Optimisation</h3>
+        <div class="context">Meta (via Accenture) — Dublin — Reinforcement Learning</div>
+        <div class="desc">Combined probabilistic LTV models with a reinforcement learning bidding agent that translates lifetime value predictions into real-time acquisition decisions. Stopped the legacy system from overpaying for low-value users who churn within weeks, while increasing bids for high-value prospects who justify higher acquisition costs.</div>
+        <div class="impacts"><span class="impact-tag">$5-8M annual savings</span><span class="impact-tag">20-25% CPA improvement</span><span class="impact-tag">8-12% MAPE on LTV</span><span class="impact-tag">4-6 week early churn detection</span></div>
+      </div>
+
+      <div class="project-card fade-in"><span class="project-num">07</span>
+        <h3>Revenue Segment Profitability & Portfolio Allocation</h3>
+        <div class="context">Meta (via Accenture) — Marginal Contribution Analysis</div>
+        <div class="desc">Built a marginal contribution framework that identified true segment-level profitability, revealing 3 segments that looked healthy on top-line revenue but contributed less than 5% margin. One segment had negative marginal contribution — literally destroying value. This drove $15-20M in annual resource reallocation decisions.</div>
+        <div class="impacts"><span class="impact-tag">$15-20M reallocation</span><span class="impact-tag">95% revenue reconciliation</span><span class="impact-tag">3 underperforming segments identified</span><span class="impact-tag">Marginal contribution framework</span></div>
+      </div>
+
+      <div class="project-card fade-in"><span class="project-num">08</span>
+        <h3>Marketing ROI Correction — Exposing 41% Overestimation</h3>
+        <div class="context">Causal AI — 8 Methods — Selection Bias Correction</div>
+        <div class="desc">Applied 8 causal inference methods to expose selection bias in marketing ROI measurement. The claimed 15.7x ROI was corrected to 9.3x — a 41% overestimation caused by attributing organic conversions to campaigns. Prevented $4-6M in continued budget misallocation based on inflated effectiveness claims.</div>
+        <div class="impacts"><span class="impact-tag">41% ROI overestimation exposed</span><span class="impact-tag">$4-6M misallocation prevented</span><span class="impact-tag">8 causal methods</span><span class="impact-tag">True lift 6.2% vs claimed 11.8%</span></div>
+      </div>
+
+      <div class="project-card fade-in"><span class="project-num">09</span>
+        <h3>Causal Inference Toolkit — Scaling Rigour Across Teams</h3>
+        <div class="context">Team Infrastructure — 9 Methods — Decision Framework</div>
+        <div class="desc">Built a reusable causal inference toolkit with 9 methods, 35+ business scenario mappings, and decision frameworks. Democratised rigorous causal analysis across the team, reducing analysis setup time by 60% and preventing method misapplication — turning individual capability into team-wide infrastructure.</div>
+        <div class="impacts"><span class="impact-tag">60% setup time reduction</span><span class="impact-tag">9 methods with benchmarks</span><span class="impact-tag">35+ scenario mappings</span><span class="impact-tag">Team capability multiplier</span></div>
+      </div>
+
+      <div class="project-card fade-in"><span class="project-num">10</span>
+        <h3>Experimentation Platform — 2x Decision Velocity</h3>
+        <div class="context">A/B Testing — CUPED — Sequential Testing — Bayesian</div>
+        <div class="desc">Redesigned the experimentation infrastructure to cut test duration from 4 weeks to 2.5 weeks using variance reduction (CUPED) and sequential testing. Doubled experiment velocity to ~2x per quarter. Introduced Bayesian reporting — "92% probability this variant is better" instead of p-values — driving faster executive buy-in.</div>
+        <div class="impacts"><span class="impact-tag">2x experiment velocity</span><span class="impact-tag">30-40% sample reduction</span><span class="impact-tag">4 weeks → 2.5 weeks</span><span class="impact-tag">Bayesian probability reporting</span></div>
+      </div>
+
+      <div class="project-card fade-in"><span class="project-num">11</span>
+        <h3>Precision Customer Targeting — Eliminating 50% Waste</h3>
+        <div class="context">Uplift Modelling — Causal Random Forest — AUUC/Qini</div>
+        <div class="desc">Identified that only 20% of customers were genuinely persuadable by marketing interventions — the rest would buy anyway, never buy, or be actively turned off. Targeting just the persuadable segment captured 65% of total incremental uplift at one-fifth the cost, projecting $3-5M in annual savings.</div>
+        <div class="impacts"><span class="impact-tag">$3-5M annual savings</span><span class="impact-tag">40-50% waste reduction</span><span class="impact-tag">20% segment → 65% uplift</span><span class="impact-tag">ρ = 0.884 accuracy</span></div>
+      </div>
+
+      <div class="project-card fade-in"><span class="project-num">12</span>
+        <h3>Strategic Market Simulation — $100M+ Investment Decisions</h3>
+        <div class="context">Arm Ltd — Monte Carlo — Agent-Based — 9 Techniques</div>
+        <div class="desc">Built probabilistic market outlooks with P10/P50/P90 confidence bands for strategic investment decisions. Agent-Based Model projected RISC-V competitive threat under multiple adoption scenarios. Sensitivity analysis identified the 3 key assumptions driving 70% of forecast uncertainty, focusing the strategy team's research.</div>
+        <div class="impacts"><span class="impact-tag">$100M+ decisions supported</span><span class="impact-tag">10,000+ Monte Carlo scenarios</span><span class="impact-tag">RISC-V threat quantified</span><span class="impact-tag">P10/P50/P90 bands</span></div>
+      </div>
+
+      <div class="project-card fade-in"><span class="project-num">13</span>
+        <h3>Evidence Synthesis — Portfolio Marketing Decisions</h3>
+        <div class="context">Meta-Analysis — Fixed/Random Effects — 20+ Experiments</div>
+        <div class="desc">Synthesised evidence across 20+ marketing experiments into reliable pooled estimates. Detected significant heterogeneity (I² &gt; 60%) — marketing effectiveness genuinely varied by channel and timing. Replaced single-study decision-making with evidence-weighted portfolio-level insights, grounding $8-12M in annual spending decisions.</div>
+        <div class="impacts"><span class="impact-tag">$8-12M spend confidence</span><span class="impact-tag">20+ experiments pooled</span><span class="impact-tag">Heterogeneity explained</span><span class="impact-tag">Publication bias corrected</span></div>
+      </div>
+
+      <div class="project-card fade-in"><span class="project-num">14</span>
+        <h3>Growth Decomposition & Retention Strategy</h3>
+        <div class="context">Karaman Framework — Cohort Analytics — North Star Tree</div>
+        <div class="desc">Decomposed revenue growth into acquisition (45%), activation (25%), and retention (30%). Discovered Week-4 retention as the critical inflection — users surviving past it had 5x higher LTV. Shifted product investment from acquisition to early retention, projecting 12-18% revenue uplift through the compounding effect.</div>
+        <div class="impacts"><span class="impact-tag">12-18% revenue uplift projected</span><span class="impact-tag">Week-4 critical inflection</span><span class="impact-tag">5x LTV difference</span><span class="impact-tag">North Star metric tree</span></div>
+      </div>
+
+      <div class="project-card fade-in"><span class="project-num">15</span>
+        <h3>End-to-End Pricing Analytics System</h3>
+        <div class="context">9-Stage Pipeline — Frequentist + Bayesian — Real-Time Engine</div>
+        <div class="desc">Production-grade pricing system from raw data to real-time API. Corrected a 59% elasticity underestimate via IV/2SLS. Bayesian hierarchical models enable new product pricing with zero history. CATE analysis revealed segment heterogeneity — blanket price increases profitable on average but destructive for price-sensitive segments. Real-time engine with margin, competitor, and psychological pricing guardrails.</div>
+        <div class="impacts"><span class="impact-tag">8-15% revenue uplift</span><span class="impact-tag">3-5pp margin improvement</span><span class="impact-tag">59% bias corrected</span><span class="impact-tag">15+ models, 9 stages</span></div>
+      </div>
+
+      <div class="project-card fade-in"><span class="project-num">16</span>
+        <h3>CLV & Retention Analytics for Strategic Finance</h3>
+        <div class="context">Fintech — BG/NBD + Gamma-Gamma — FP&A Integration</div>
+        <div class="desc">Individual-level CLV prediction system combining probabilistic models (BG/NBD, Gamma-Gamma) with ML ensemble (GBM + SHAP). Week-1 engagement velocity identified as strongest LTV predictor. FP&A bridge: +5% retention → +18-22% CLV → +12-15% 12-month revenue. Directly feeds into cohort-based revenue forecasts for investor reporting.</div>
+        <div class="impacts"><span class="impact-tag">10-15% CLV MAPE</span><span class="impact-tag">+5% retention = +15% revenue</span><span class="impact-tag">80% churn risk signal</span><span class="impact-tag">FP&A revenue integration</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="container">
+    <div class="section-label">Experience</div>
+    <div class="section-title">Career Journey</div>
+    <div class="section-sub">From product analytics and pricing in India, through marketing science at Meta, to semiconductor market intelligence at Arm.</div>
+    <div class="timeline">
+      <div class="timeline-item fade-in">
+        <h3>Sr. Market Intelligence Analyst</h3>
+        <div class="company">Arm Ltd — Cambridge / London, UK</div>
+        <div class="period">March 2023 – Present</div>
+        <div class="role-desc">Own semiconductor market intelligence, pricing models, TAM forecasting, and commercial analytics for FP&A Commercials. Built 17-model analytics platform, $620B+ TAM forecast, pricing system, and cycle detection framework. Direct input to C-suite quarterly planning and $100M+ strategic investment decisions.</div>
+      </div>
+      <div class="timeline-item fade-in">
+        <h3>Product Support Technical Analyst — Marketing Science</h3>
+        <div class="company">Accenture | Meta (Contract) — Dublin, Ireland</div>
+        <div class="period">May 2022 – Feb 2023</div>
+        <div class="role-desc">Delivered marketing measurement solutions across Retail, Telecom, FMCG, Finance, and Luxury clients. Built Bayesian MMM, multi-touch attribution, causal inference frameworks, and experimentation platforms. Informed $10M+ annual budget reallocation decisions with 35% improved ROAS accuracy.</div>
+      </div>
+      <div class="timeline-item fade-in">
+        <h3>Application Engineer — Market Analytics</h3>
+        <div class="company">Argo Lighting (Rama Group) — Mumbai, India</div>
+        <div class="period">May 2019 – Dec 2020</div>
+        <div class="role-desc">Built demand forecasting engine (13% RMSE reduction), Bayesian MMM, RFM customer segmentation, and Azure data pipelines. Reduced eCommerce churn by 8% and improved LTV:CAC via targeted lifecycle retention campaigns.</div>
+      </div>
+      <div class="timeline-item fade-in">
+        <h3>Product Planning Executive — Analyst</h3>
+        <div class="company">Panasonic India Life Solutions — Mumbai, India</div>
+        <div class="period">May 2018 – May 2019</div>
+        <div class="role-desc">Built Revenue Allocation Model, dynamic pricing engine (Ridge/Lasso + Prophet + RL), and uplift modelling framework. Drove $3-8M+ revenue growth through customer behaviour analysis and macroeconomic forecasting.</div>
+      </div>
+      <div class="timeline-item fade-in">
+        <h3>Earlier Roles</h3>
+        <div class="company">Lance Led Energy | Khatod Optoelectronics | Network Techlab</div>
+        <div class="period">2016 – 2018</div>
+        <div class="role-desc">Marketing analytics, competitive pricing models, sales optimisation, and BI dashboard development across $5-10M+ product portfolios.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" style="background:rgba(0,0,0,.15)">
+  <div class="container">
+    <div class="section-label">Technical Skills</div>
+    <div class="section-title">Tools & Technologies</div>
+    <div class="skills-wrap" style="margin-top:2rem">
+      <div class="skill-group">
+        <h4>Languages & Frameworks</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span><span class="skill-tag">R</span><span class="skill-tag">SQL</span><span class="skill-tag">PySpark</span><span class="skill-tag">Stata SE</span><span class="skill-tag">PyMC</span><span class="skill-tag">TensorFlow</span><span class="skill-tag">Scikit-learn</span><span class="skill-tag">Pandas</span><span class="skill-tag">NumPy</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Forecasting & Time Series</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">ARIMA/SARIMA</span><span class="skill-tag">VAR/VECM</span><span class="skill-tag">Kalman Filter</span><span class="skill-tag">ETS</span><span class="skill-tag">Prophet</span><span class="skill-tag">LSTM/GRU</span><span class="skill-tag">Regime-Switching</span><span class="skill-tag">BSTS</span><span class="skill-tag">Monte Carlo</span><span class="skill-tag">Hierarchical</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>ML & Causal Inference</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">XGBoost</span><span class="skill-tag">LightGBM</span><span class="skill-tag">Random Forest</span><span class="skill-tag">Bayesian Models</span><span class="skill-tag">DiD</span><span class="skill-tag">PSM</span><span class="skill-tag">Synthetic Control</span><span class="skill-tag">IV/2SLS</span><span class="skill-tag">MMM</span><span class="skill-tag">MTA</span><span class="skill-tag">A/B Testing</span><span class="skill-tag">Uplift</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Data & Cloud</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Azure Databricks</span><span class="skill-tag">Azure Synapse</span><span class="skill-tag">dbt</span><span class="skill-tag">Airflow</span><span class="skill-tag">Power BI</span><span class="skill-tag">Tableau</span><span class="skill-tag">SAP HANA</span><span class="skill-tag">PostgreSQL</span><span class="skill-tag">BigQuery</span><span class="skill-tag">Alteryx</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Domains</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Semiconductors</span><span class="skill-tag">Financial Services</span><span class="skill-tag">Media & Advertising</span><span class="skill-tag">FP&A</span><span class="skill-tag">Product Strategy</span><span class="skill-tag">FMCG</span><span class="skill-tag">Manufacturing</span><span class="skill-tag">Fintech</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Education</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">MSc Data Analytics — NCI Dublin</span><span class="skill-tag">BE Electronics — Mumbai University</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact-section">
+  <div class="section-label">Get In Touch</div>
+  <div class="section-title">Let's Connect</div>
+  <p style="color:var(--text-muted);max-width:600px;margin:1rem auto 0;font-weight:300">Open to opportunities in Pricing Analytics, Commercial Strategy, Marketing Science, Data Science, and Strategic Insights roles across the UK.</p>
+  <div class="contact-links">
+    <a href="mailto:vibhash207@gmail.com">vibhash207@gmail.com</a>
+    <a href="tel:+447778895309">07778 895309</a>
+    <a href="https://www.linkedin.com/in/vibhash-shrivastava" target="_blank">LinkedIn</a>
+    <a href="https://github.com/vibhash207" target="_blank">GitHub</a>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 Vibhash Shrivastava. Built with precision — the same way I build analytics systems.</p>
+</footer>
+
+<script>
+// Fade-in on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Smooth nav background
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  if (window.scrollY > 50) {
+    nav.style.padding = '0.6rem 2rem';
+  } else {
+    nav.style.padding = '1rem 2rem';
+  }
+});
+</script>
+
+</body>
+</html>
